@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenHandAid｜共建者全览档案：时间线、病理、技术文档与 BOM</title>
+  <style>
+
+    :root {
+      --background: #FAF9F6;
+      --card: #FFFFFF;
+      --foreground: #1C2430;
+      --muted-foreground: #526071;
+      --border: #E2E5E9;
+      --primary: #0F766E;
+      --primary-foreground: #FFFFFF;
+      --secondary: #E6F4F1;
+      --secondary-foreground: #0F766E;
+      --warning: #B45309;
+      --link: #0F766E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #11161D;
+        --card: #18202A;
+        --foreground: #E6EDF5;
+        --muted-foreground: #9FB0C3;
+        --border: #2A3544;
+        --primary: #2DD4BF;
+        --primary-foreground: #0B1917;
+        --secondary: #15312E;
+        --secondary-foreground: #5EEAD4;
+        --warning: #F59E0B;
+        --link: #5EEAD4;
+      }
+    }
+
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font-family: inherit; }
+
+    .hero-grid > *,
+    .metrics-grid > *,
+    .grid-2 > *,
+    .grid-3 > *,
+    .grid-4 > *,
+    .stage-split > *,
+    .gallery-2 > *,
+    .gallery-3 > *,
+    .card-grid-list > * {
+      min-width: 0;
+    }
+
+    /* Sticky Header & Progress */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--background);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .back-home:hover {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--primary);
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--foreground);
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--primary);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .progress-track {
+      height: 2px;
+      width: 100%;
+      background-color: transparent;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.08s linear;
+    }
+
+    /* Main Container */
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 68px;
+    }
+
+    /* Typography & Anchors */
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.3;
+      color: var(--foreground);
+    }
+    p { margin: 0; }
+    [id] {
+      scroll-margin-top: 84px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--secondary-foreground);
+      background-color: var(--secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .section {
+      padding-top: 52px;
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted-foreground);
+      max-width: 82ch;
+    }
+    .sub-heading {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 28px 0 12px;
+      color: var(--foreground);
+    }
+
+    /* Card & Surface */
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card-soft {
+      background-color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .callout {
+      border-left: 3px solid var(--primary);
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 20px;
+    }
+    .callout-warn {
+      border-left: 3px solid var(--warning);
+      background-color: var(--card);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 20px;
+    }
+    .callout-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--foreground);
+    }
+    .callout p,
+    .callout-warn p {
+      font-size: 14px;
+      color: var(--muted-foreground);
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .hero-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      margin-bottom: 14px;
+    }
+    .hero-lead {
+      font-size: 15.5px;
+      color: var(--muted-foreground);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .chip-accent {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: transparent;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .btn-secondary:hover {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    /* Grids */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .metric-box {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .metric-label {
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      line-height: 1.5;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Tables & BOM Links */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--card);
+    }
+    .data-table {
+      width: 100%;
+      min-width: 660px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    .data-table.compact {
+      min-width: 560px;
+      font-size: 13px;
+    }
+    .data-table th,
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .data-table thead th {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-weight: 700;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .data-table tbody tr:hover td {
+      background-color: var(--background);
+    }
+    .bom-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .bom-link:hover {
+      border-color: var(--primary);
+      opacity: 0.92;
+    }
+    .bom-link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Status Pill & Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .badge-verified {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+    .badge-candidate {
+      background-color: var(--background);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+    }
+    .badge-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .badge-muted {
+      background-color: var(--background);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+
+    /* Image Figures & Click-to-zoom */
+    .figure-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--background);
+      cursor: zoom-in;
+      text-align: left;
+      transition: border-color 0.15s ease;
+    }
+    .figure-btn:hover {
+      border-color: var(--primary);
+    }
+    .figure-btn img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+    .figure-btn.contain-img img {
+      object-fit: contain;
+      max-height: 240px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+    .gallery-2 .figure-btn:not(.contain-img) img,
+    .gallery-3 .figure-btn:not(.contain-img) img {
+      height: 210px;
+      object-fit: cover;
+    }
+    .figure-cap {
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      border-top: 1px solid var(--border);
+      background-color: var(--card);
+      line-height: 1.5;
+    }
+    .gallery-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    /* Timeline Stages */
+    .timeline-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .stage-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .stage-card.is-hidden {
+      display: none;
+    }
+    .stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background-color: var(--secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .stage-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+    .stage-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .stage-lead {
+      font-size: 14.5px;
+      color: var(--muted-foreground);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .stage-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .kv-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .kv-list li {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--foreground);
+      padding-left: 14px;
+      position: relative;
+    }
+    .kv-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .sub-box {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .sub-box h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: var(--foreground);
+    }
+
+    /* Steps Ordered Grid */
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .step-item {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .step-item strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Native Lightbox Dialog */
+    dialog#lightbox {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background-color: var(--card);
+      color: var(--foreground);
+      max-width: min(94vw, 960px);
+      max-height: 92vh;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .lb-close {
+      border: 1px solid var(--border);
+      background-color: var(--background);
+      color: var(--foreground);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-body {
+      padding: 14px;
+      max-height: calc(92vh - 54px);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .lb-body img {
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    /* Link Cards */
+    .ext-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 15px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .ext-card:hover {
+      border-color: var(--primary);
+    }
+    .ext-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .ext-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+    .ext-url {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      word-break: break-all;
+    }
+
+    .footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .stage-split {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid,
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3,
+      .gallery-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      [id] {
+        scroll-margin-top: 108px;
+      }
+      .header-inner {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+      }
+      .page-wrap {
+        padding: 16px 14px 48px;
+      }
+      .hero-card,
+      .stage-card,
+      .card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+      .hero-title {
+        font-size: 23px;
+      }
+      .section-title {
+        font-size: 21px;
+      }
+      .stage-title {
+        font-size: 18px;
+      }
+      .metrics-grid,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .gallery-2,
+      .gallery-3,
+      .step-list {
+        grid-template-columns: 1fr;
+      }
+      .gallery-2 .figure-btn:not(.contain-img) img,
+      .gallery-3 .figure-btn:not(.contain-img) img {
+        height: 190px;
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-home" href="../">← 返回项目主页</a>
+        <a class="brand" href="#top">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>OpenHandAid · 共建者档案</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="文档五大板块导航">
+        <a class="nav-link" href="#ch1">01 项目与病理</a>
+        <a class="nav-link" href="#ch2">02 早期研发线</a>
+        <a class="nav-link" href="#ch3">03 公版与BOM</a>
+        <a class="nav-link" href="#ch4">04 病友反馈</a>
+        <a class="nav-link" href="#ch5">05 接下来做什么</a>
+      </nav>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="readProgress"></div>
+    </div>
+  </header>
+
+  <main class="page-wrap" id="top">
+    <!-- Hero -->
+    <section class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">K-Hub 开源项目 001 · 项目时间线 / 病理基础 / 技术文档 / BOM 采购指南</div>
+          <h1 class="hero-title">OpenHandAid：一只开源手展辅助手套的来龙去脉与全栈上手档案</h1>
+          <p class="hero-lead">
+            这份档案专门写给准备加入本项目的共建者。你不用翻几十个零散文件夹，一页即可看懂：<strong>① 这项目帮谁解决什么病理痛点；② 早期 1–4 代是如何从劳保手套一步步迭代到第 5 代开源公版的；③ 固定开源公版的完整技术参数、直接跳转的 BOM 购买清单以及它真实的优缺点；④ 近百户家庭试戴反馈；⑤ 从 5.5 代到 G6 工程预览，眼下最缺人接手的工作在哪里。</strong>
+          </p>
+          <div class="chip-row">
+            <span class="chip chip-accent">CC BY-NC 4.0 开源</span>
+            <span class="chip">工程 1–5 代完整演进</span>
+            <span class="chip">公版技术文档 + BOM 直达链接</span>
+            <span class="chip">5.5 / G6 工程接力中</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#ch3">直达公版技术文档与 BOM ↗</a>
+            <a class="btn btn-secondary" href="#ch5">看接下来可认领的方向</a>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="figure-btn" data-lb-cap="OpenHandAid 开源公版原型（MakerWorld 精选模型）：PETG 连体指套 + TPU 95A 镂空手背板 + 弹性拉绳">
+            <img src="./images/01-hero.jpg" width="501" height="447" alt="OpenHandAid 开源手展辅助手套公版展示图" />
+            <div class="figure-cap">公版造型：轻量镂空手背骨架 + 分指指套 + 多档弹力牵引（点击放大）</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-val">约 32 g</div>
+          <div class="metric-label">公版 v1.0 整套打印重量（PETG 15g + TPU 95A 17g），耗材约 20–30 元，打印约 2.3 小时</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1–5 代 → G6</div>
+          <div class="metric-label">历经 4 轮早期试错并于第 5 代公版开源，目前正推进 5.5 材料优化与 G6 56 国标分型工程预览</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">近百户试戴</div>
+          <div class="metric-label">覆盖 FSHD、CMT、MG 等神经肌肉病友群体，并已裂变出黑客松 12 万元 MVP 主动版</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">全套 BOM</div>
+          <div class="metric-label">已接入模型下载页、M3 螺丝、魔术贴、内六角扳手、橡胶圈及 G6 标准扣具官方入口</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section class="section" id="ch1">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 01 · Project &amp; Pathology</div>
+        <h2 class="section-title">1. 项目是咋回事儿：帮助谁、病理机理与病人的真实需求</h2>
+        <p class="section-desc">
+          动手改硬件之前，最容易踩坑的地方是“按健康人的手去臆想病人的手”。先弄懂这群病友手部肌力流失的病理规律，你才能明白为什么这个手套长得和市面上常见支具不一样。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">真需求：不是“握不住”，而是“松不开、张不开”</h3>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            健康人下意识以为肌无力患者拿不稳水杯是因为“握力小”，但大量上肢神经肌肉病友在抓握侧还能靠浅层屈肌代偿抓起东西，<strong>真正瘫痪或先衰减的是手背侧的“伸肌群”</strong>——结果就是<strong>“抓得上手机、端得起水杯，可伸不直手腕和手指去放开它”</strong>，最后只能用另一只手掰开或蹭桌面放下。
+          </p>
+        </article>
+        <article class="card">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">传统方案为什么常在家里“吃灰”？</h3>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            医院常见的刚性牵伸支具把手指死死绑在直板上防挛缩，戴上后根本抓不了任何生活物件；而商业化动力/气动康复机器手结构沉重、价格动辄数千上万元、管线复杂且患者一个人根本戴不上，坏了也没法自己修配。
+          </p>
+        </article>
+        <article class="card">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">OpenHandAid 的思路：轻弹性牵引 + 留白掌心</h3>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            受“攀岩反向指力训练手套”启发，把温和的弹性拉绳布在手背侧：<strong>人屈指拿物时只多花 ≤ 3 N 的轻微阻力（几乎无感），一放松，手背弹力立刻顺势把指节温和拉张开</strong>。同时掌心完全敞开，保留宝贵的指腹触觉，拿起杯子、筷子或敲键盘都不打滑。
+          </p>
+        </article>
+      </div>
+
+      <h3 class="sub-heading">常见受助人群的病理特征与手部受力边界（科普参考）</h3>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>主要对接病种（社群反馈群体）</th>
+              <th>手部典型病理与动作表现</th>
+              <th>对辅具工程设计的硬约束</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FSHD（面肩肱型肌营养不良症）</strong></td>
+              <td>进行性骨骼肌无力；病程进展后腕背伸与指伸肌力常弱于屈指肌力，长时打字、握持手机或拿稳餐具后手掌不易复张。</td>
+              <td>手背助伸张力必须温和且多档可调，避免与残余屈力对抗导致前臂疲劳。</td>
+            </tr>
+            <tr>
+              <td><strong>CMT（腓骨肌萎缩症）</strong></td>
+              <td>周围神经病变引起远端肌萎缩（手内在肌受累明显），常见拇指对掌弱、精细捏持困难、虎口易回缩，部分伴末梢浅感觉减退。</td>
+              <td>拇指必须单独走线且不能用死转轴卡住虎口；边缘必须圆润，防感觉迟钝区磨破皮肤。</td>
+            </tr>
+            <tr>
+              <td><strong>MG（重症肌无力）</strong></td>
+              <td>神经肌肉接头传递障碍，最大特征是<strong>“晨轻暮重、重复动作后快速无力疲劳”</strong>（前十次还能抬手，第二十次就彻底垂落）。</td>
+              <td>整机自重必须极轻（目标 &lt; 70 g），减少无效负重；阻尼不可随疲劳期增加。</td>
+            </tr>
+            <tr>
+              <td><strong>SMA / 其他早中期上肢肌无力群体</strong></td>
+              <td>近端与远端协同力量不足，部分伴轻度手部水肿（早晚手指粗细会变）以及另一侧上肢同样乏力带来的穿脱障碍。</td>
+              <td>指环必须允许微幅径向形变或开口调节（防勒紧淤血），穿脱尽可能支持单手借助桌面完成。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="callout">
+          <div class="callout-title">安全适用界定（源自开源仓库 usage-and-safety 规范）</div>
+          <p>
+            <strong>可能适合尝试：</strong>手指自然张开困难、抓握释放不便、日常轻量拿杯/筷子/打字受限，且愿意协助反馈手感的人群。<br>
+            <strong>暂不建议自行尝试：</strong>手部存在皮肤破损、明显疼痛/麻木或持续深勒痕、<strong>严重肌肉痉挛</strong>、<strong>骨关节僵硬畸形固定</strong>、近期有手部手术史，或经医生/康复师评估明确不建议佩戴外部辅具者。
+          </p>
+        </div>
+        <div class="callout-warn">
+          <div class="callout-title">项目团队严守的三条研发红线</div>
+          <p>
+            <strong>1. 不做治疗器械或牵伸支具：</strong>它是日常自理辅助工具，严禁宣传任何医疗康复疗效，也不替代医生治疗。<br>
+            <strong>2. 基础开源线不做沉重动力机器：</strong>守住几十克重量与几十元材料成本的社区可复现底线。<br>
+            <strong>3. 不靠简单加厚软海绵掩盖结构缺陷：</strong>厚软垫既闷热又会挤压指缝、加大穿脱阻力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="section" id="ch2">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 02 · Early Iteration Lineage</div>
+        <h2 class="section-title">2. 第一代项目时间线及开发细节：从劳保手套到公版开源前夜</h2>
+        <p class="section-desc">
+          很多对外科普文章只笼统写了“1.0、2.0、3.0”三代，但项目真实工程库里，开源公版其实是历经 <strong>Stage 0 调研 + 工程 1–4 代持续推翻重做</strong> 后才收敛出来的第 5 代。先看下面张口径对照表，再顺着真实时间线往下读。
+        </p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>工程谱系</th>
+              <th>时间节点</th>
+              <th>对外/公众号常见称呼</th>
+              <th>每代核心改动与解决/暴露的问题</th>
+              <th>当前状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage 0 · 缘起与力学测算</strong></td>
+              <td>2025.05 起</td>
+              <td>调研起点</td>
+              <td>病友群日常痛点整理、指骨/力矩测算、MCP:PIP:DIP ≈ 1:1.5:1 耦合规律、5 例小指耦合实测</td>
+              <td><span class="badge badge-verified">已完成 · 基础底座</span></td>
+            </tr>
+            <tr>
+              <td><strong>工程 1 代</strong></td>
+              <td>2025 夏</td>
+              <td>公众号称「1.0 版」</td>
+              <td>劳保针织手套 + 热熔胶 + 弹力绳 + 橙色 3D 打印指套；跑通原理，但闷热、布套打滑、易脱胶</td>
+              <td><span class="badge badge-verified">原理验证 · 已淘汰</span></td>
+            </tr>
+            <tr>
+              <td><strong>工程 2 代</strong></td>
+              <td>2025.07</td>
+              <td>过渡实验代</td>
+              <td>去织物化，首创黑色镂空手背板 + 分体指环四视图；16 组打印参数测试；1/2 代寄送病友盲测</td>
+              <td><span class="badge badge-verified">架构转折 · 已验证</span></td>
+            </tr>
+            <tr>
+              <td><strong>工程 3 代</strong></td>
+              <td>2025 秋</td>
+              <td>核心结构突破代</td>
+              <td>60° C 型开口指环对比定型、横卧分体打印降耗时、无转轴拇指、无名指基准全指换算表（±5%）</td>
+              <td><span class="badge badge-verified">已验证 · 定制基石</span></td>
+            </tr>
+            <tr>
+              <td><strong>工程 4 代</strong></td>
+              <td>2025 底</td>
+              <td>公众号称「2.0 版」</td>
+              <td>手指夹具 v3（<code>手指夹具v3.step</code>）+ 绑带固定件 v2 收敛；暴露局部夹肉与腕带张力边界</td>
+              <td><span class="badge badge-verified">收敛过渡 · 已验证</span></td>
+            </tr>
+            <tr>
+              <td><strong>工程 5 代（OpenHandAid-v1）</strong></td>
+              <td>2026.01.21</td>
+              <td>公众号「3.0 版」/ GitHub 公版 v1</td>
+              <td>PETG 连体双指件 + 拇指件 + TPU 95A 镂空多档手背板，总重 ~32g；CC BY-NC 4.0 开源（见第 3 章）</td>
+              <td><span class="badge badge-verified">已开源 · 近百户试戴</span></td>
+            </tr>
+            <tr>
+              <td><strong>5.5 优化 &amp; G6 v0.6 / 黑客松版</strong></td>
+              <td>2026.05 – 12</td>
+              <td>后续演进线</td>
+              <td>5.5 材料单变量优化、G6 国标 56 号型分型模块（见第 5 章），以及 DDC 黑客松裂变主动版（见第 4 章）</td>
+              <td><span class="badge badge-candidate">演进与裂变中</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="筛选早期开发阶段">
+        <button type="button" class="filter-btn active" data-filter="all">查看全部早期 Stage 0–4</button>
+        <button type="button" class="filter-btn" data-filter="research">Stage 0 调研与生物力学</button>
+        <button type="button" class="filter-btn" data-filter="proto">工程 1–2 代原型试错</button>
+        <button type="button" class="filter-btn" data-filter="cad">工程 3–4 代结构定型</button>
+      </div>
+
+      <div class="timeline-stack">
+        <!-- Stage 0 -->
+        <article class="stage-card" data-track="research">
+          <div class="stage-top">
+            <div class="stage-meta">
+              <span class="stage-num">STAGE 0 · 缘起与病友群调研</span>
+              <span class="stage-date">2025 年 5 月起</span>
+            </div>
+            <span class="badge badge-verified">基础科研与需求锚点</span>
+          </div>
+          <h3 class="stage-title">攀岩手套的反向启发 + 人手生物力学摸底</h3>
+          <p class="stage-lead">
+            2025 年 5 月起，孙大卫、罕见病病友艾力、陈嘉琪老师及 ideaLab 团队开启共创；同时由孙大卫指导的一位早期高中研发同学深入病友群做多轮需求梳理，收集水杯滑落、拿起手机放不下、早晚水肿手指粗细变化等真实生活场景。研发中并没有拍脑袋画图，而是先补齐了 3 项生物力学基线数据：
+          </p>
+          <div class="stage-split">
+            <div class="sub-box">
+              <h4>早期实测与调研留下的硬数据</h4>
+              <ul class="kv-list">
+                <li><strong>关节耦合比（MCP : PIP : DIP ≈ 1 : 1.5 : 1）</strong>：测定手指自然屈伸时掌指、近指间、远指间关节角度协同比例，明确了拉线孔道走向，防止远端指尖过伸反弓。</li>
+                <li><strong>柔性阻力上限</strong>：统计成人指骨平均长度与背伸肌群微弱发力区间，锚定“被动辅助阻力需足够小，不影响主动弯曲”。</li>
+                <li><strong>5 例小指–无名指耦合实测</strong>：记录无名指动作对小指的协同牵连程度，帮助后续设计判断是否允许小指保持独立自由。</li>
+              </ul>
+            </div>
+            <div class="gallery-2" style="margin-top:0;">
+              <button type="button" class="figure-btn" data-lb-cap="项目原点：孙大卫与罕见病病友艾力面对面讨论手部日常辅助思路">
+                <img src="./images/03-origin-interview.jpg" loading="lazy" width="880" height="1174" alt="孙大卫与艾力交流" />
+                <div class="figure-cap">原点访谈：和病友逐一拆解拧盖、握杯、打字痛点</div>
+              </button>
+              <button type="button" class="figure-btn" data-lb-cap="ideaLab 共创现场：早期软硬件与结构讨论起点">
+                <img src="./images/02-origin-idealab.jpg" loading="lazy" width="960" height="720" alt="ideaLab共创现场" />
+                <div class="figure-cap">ideaLab 空间：快速制作与推翻重来的物理实验台</div>
+              </button>
+              <button type="button" class="figure-btn" data-lb-cap="手部肌无力典型姿势：抓握后伸肌无力引起半蜷缩，无法轻松张开释放">
+                <img src="./images/04-pain-hand.jpg" loading="lazy" width="880" height="1564" alt="病友手部舒展困难" />
+                <div class="figure-cap">真实症状：手掌自然偏屈曲，张开释放需要借外力</div>
+              </button>
+              <button type="button" class="figure-btn contain-img" data-lb-cap="早期结构与手背弹力走线手绘草图">
+                <img src="./images/05-early-sketch.jpg" loading="lazy" width="920" height="534" alt="早期结构草图" />
+                <div class="figure-cap">早期原理手稿：用背侧拉绳补偿伸指力矩</div>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stage 1 & 2 -->
+        <article class="stage-card" data-track="proto">
+          <div class="stage-top">
+            <div class="stage-meta">
+              <span class="stage-num">STAGE 1 → 2 · 工程 1 代（公众号 1.0）到工程 2 代</span>
+              <span class="stage-date">2025 年夏 — 2025 年 7 月</span>
+            </div>
+            <span class="badge badge-verified">推翻全布手套 · 寄出居家对比试戴</span>
+          </div>
+          <h3 class="stage-title">先用劳保手套 + 热熔胶跑通原理，再果断拆掉闷热布基底改成黑色镂空背板</h3>
+          <p class="stage-lead">
+            <strong>工程 1 代（公众号称 1.0）</strong>用日常劳保针织手套作底座，粘上早期橙色 3D 打印指件与弹力绳，几天内证明了方向可行；但病友戴上立刻暴露三大致命伤：夏天全包手心极其闷汗且丢失触觉、弹性布料拉扯时自己先打滑移位、外观突兀显眼。于是 <strong>工程 2 代（2025.07）</strong>彻底推翻布内衬，团队与早期共创同学首创了“掌心全空 + 黑色镂空手背支撑板 + 分体指环”，在 16 组打印上手测试后，直接把 1 代和 2 代一起打包寄给异地病友盲测。
+          </p>
+          <div class="gallery-2">
+            <button type="button" class="figure-btn" data-lb-cap="工程 1 代（公众号 1.0）实物：劳保针织手套基底 + 热熔胶 + 弹力绳 + 橙色 3D 打印指件">
+              <img src="./images/06-gen1-prototype.jpg" loading="lazy" width="920" height="472" alt="工程1代原型" />
+              <div class="figure-cap">工程 1 代（1.0）：证明原理有效，也证明全包布手套完全不适合作底座</div>
+            </button>
+            <button type="button" class="figure-btn contain-img" data-lb-cap="工程 2 代参数化分体指环四视图 CAD 图">
+              <img src="./images/25-gen2-ring-cad.jpg" loading="lazy" width="920" height="477" alt="2代指环四视图" />
+              <div class="figure-cap">工程 2 代 CAD 四视图：设计去织物后的贴指轮廓与走线孔位</div>
+            </button>
+            <button type="button" class="figure-btn" data-lb-cap="工程 2 代黑色镂空手背板实物：去掉闷热布套，把掌心完全让出来">
+              <img src="./images/08-gen2-backplate.jpg" loading="lazy" width="920" height="517" alt="工程2代镂空背板" />
+              <div class="figure-cap">工程 2 代实物：黑色镂空手背骨架成形，透气性大幅提升</div>
+            </button>
+            <button type="button" class="figure-btn" data-lb-cap="打包寄往异地病友家中的 1 代与 2 代对比试戴快递">
+              <img src="./images/07-gen1-gen2-parcel.jpg" loading="lazy" width="920" height="517" alt="1代2代打包寄走" />
+              <div class="figure-cap">1 代 / 2 代同箱寄出给异地病友：居家生活对比盲测</div>
+            </button>
+          </div>
+        </article>
+
+        <!-- Stage 3 & 4 -->
+        <article class="stage-card" data-track="cad">
+          <div class="stage-top">
+            <div class="stage-meta">
+              <span class="stage-num">STAGE 3 → 4 · 工程 3 代突破与 4 代（公众号 2.0）收敛</span>
+              <span class="stage-date">2025 年秋 — 2025 年底</span>
+            </div>
+            <span class="badge badge-verified">60° C 型开口 + ±5% 换算表 + 夹具 v3</span>
+          </div>
+          <h3 class="stage-title">攻克关节卡死与定制测量门槛，再从零散独立件收敛为可装配体系</h3>
+          <div class="stage-split">
+            <div class="sub-box">
+              <h4>3–4 代做对的关键工程决策</h4>
+              <ul class="kv-list">
+                <li><strong>对比闭环 / 开环 / 60° C 型开口指环</strong>：传统全闭环遇手部水肿就淤血勒痛；系统对比后在 3 代确立 <strong>侧向 60° C 型开口卡环</strong>，弯曲时微幅张开补偿关节旋转中心偏移。</li>
+                <li><strong>横卧分体打印与无转轴拇指</strong>：改变 3D 打印摆放姿态降低打印时间并强化抗拉方向层间结合；去掉僵硬拇指转轴改用柔性拉引，彻底解放虎口。</li>
+                <li><strong>《无名指基准全手指周长比例换算表》（误差 ±5%）</strong>：由早期高中研发同学基于实测归纳总结——普通病友只需测量 <strong>1 个无名指近节周长 C</strong>，即可按比例推算其余各指周长，极大降低了异地定制门槛。</li>
+                <li><strong>工程 4 代（公众号称 2.0）过渡收敛</strong>：推进到 <code>手指夹具v3.step</code> 与绑带固定件 v2，证实腕部锚点必须吃住主要拉力，但也发现独立小件易丢且硬夹具侧面仍易微幅夹肉，直接促成第 5 代双指连体化。</li>
+              </ul>
+            </div>
+            <div class="gallery-2" style="margin-top:0;">
+              <button type="button" class="figure-btn" data-lb-cap="工程 3 代实物照片：分指结构与 60° C 型开口卡环成形">
+                <img src="./images/26-gen3-real.jpg" loading="lazy" width="920" height="517" alt="工程3代实物" />
+                <div class="figure-cap">工程 3 代实拍：分指走线与 C 型开口结构首次跑通</div>
+              </button>
+              <button type="button" class="figure-btn contain-img" data-lb-cap="早期研发整理的《以无名指近节周长 C 为基准的全手指周长比例换算表》（误差约 ±5%）">
+                <img src="./images/27-gen3-finger-ratio.jpg" loading="lazy" width="1000" height="1114" alt="全手指周长比例换算表" />
+                <div class="figure-cap">无名指基准换算表：量 1 个值按比例生成全手（误差 ±5%）</div>
+              </button>
+              <button type="button" class="figure-btn contain-img" data-lb-cap="参数化 CAD 模型细节：支持按测量参数联动修改各节指环">
+                <img src="./images/09-cad-parametric.jpg" loading="lazy" width="765" height="567" alt="参数化CAD建模细节" />
+                <div class="figure-cap">参数化 CAD 驱动不同手围调整</div>
+              </button>
+              <button type="button" class="figure-btn contain-img" data-lb-cap="工程 4 代（公众号 2.0）核心结构：手指夹具 v3 CAD 工程图">
+                <img src="./images/28-gen4-clamp-v3.jpg" loading="lazy" width="900" height="476" alt="工程4代手指夹具v3" />
+                <div class="figure-cap">工程 4 代（2.0）：手指夹具 v3 收敛展示图</div>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="section" id="ch3">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 03 · Open-Source Public V1 Spec, BOM &amp; Trade-offs</div>
+        <h2 class="section-title">3. 开源后固定下来的公版（OpenHandAid-v1 / 工程 5 代）：技术文档、BOM 链接与优缺点</h2>
+        <p class="section-desc">
+          2026 年 1 月 21 日，工程第 5 代作为首个公版（<code>OpenHandAid-v1</code>，公众号文章称「3.0 版」）以 <strong>CC BY-NC 4.0</strong> 在 GitHub 与 MakerWorld 正式开源。下面列出复现这套公版的完整技术规范、每颗零件的采购/下载跳转链接，以及团队对它最客观的优缺点拆解。
+        </p>
+      </div>
+
+      <!-- 3.1 技术规格与图片 -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <h3 style="font-size:19px;font-weight:800;">3.1 公版文件清单、推荐打印参数与“只需调一次”的组装逻辑</h3>
+          <span class="badge badge-verified">PETG 15g + TPU 95A 17g · 单盘约 2.3h</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="sub-box">
+            <h4>官方模型文件与 Bambu Studio 推荐参数</h4>
+            <ul class="kv-list">
+              <li><code>finger.stl</code>（×4 连体双指关节组件，建议 <strong>PETG</strong>）：将第 4 代 8 个零散关节合并成 4 个双关节连体模块，减少小零件丢失。</li>
+              <li><code>hand-heated-part.stl</code>（×1 镂空多档手背固定板，建议 <strong>TPU 95A</strong>）：柔韧贴合手背曲线，提供 3–5 档力度卡槽。</li>
+              <li><code>strap-holder-v2.stl</code> 与 <code>strap-holder-thumb-v2.stl</code>（<strong>PETG</strong>）：四指与拇指独立魔术贴/绑带固定座。</li>
+              <li><strong>整盘项目文件</strong>：<code>openhandaid-public-v1.3mf</code>（层高 <strong>0.2 mm</strong> · 墙数 <strong>2</strong> · 填充 <strong>15%</strong> · 打印约 <strong>2.3 小时</strong>，单套打印与辅料总耗材约 <strong>20–30 元</strong>）。</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h4>核心组装要点（重点：手腕借力、螺丝滑块调松紧）</h4>
+            <div class="step-list" style="grid-template-columns:1fr;gap:8px;">
+              <div class="step-item"><strong>1. 腕部绑紧、掌心贴合即可</strong>2cm 宽魔术贴先扎紧手腕（全套拉力的主锚点），再轻贴手背掌心位置。</div>
+              <div class="step-item"><strong>2. 弹性拉绳走手背、指环微固定</strong>对折 7.5cm 橡胶圈（或弹力绳）穿入手背档位槽并连向指部模块；用 0.5cm 细魔术贴绕指轻固定，不可勒紧。</div>
+              <div class="step-item"><strong>3. 调一次松紧即长期复用</strong>初始挂到 2–3 档，用 2mm 六角扳手微松 M3×5 螺丝 → 滑动指关节组件到对应指节合适张力 → 拧紧固定并剪掉多余尾端。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-3">
+          <button type="button" class="figure-btn contain-img" data-lb-cap="公版核心：hand-heated-part TPU 95A 镂空多档手背固定板 CAD 模型（约 17g）">
+            <img src="./images/29-gen5-baseplate.jpg" loading="lazy" width="880" height="656" alt="hand_heated_part镂空手背板" />
+            <div class="figure-cap"><code>hand-heated-part</code> TPU 95A 手背框架 CAD</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="Bambu Studio 切片排版：两盘分材，总耗时约 2.3 小时、耗材约 32g">
+            <img src="./images/10-v1-slicer.jpg" loading="lazy" width="960" height="440" alt="打印板布局" />
+            <div class="figure-cap">标准切片排版：0.2mm / 2 墙 / 15% 填充，约 2.3h</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="公版 v1.0 全套零件爆炸平铺：连体双指件、拇指件、手背框架与绑带/辅料">
+            <img src="./images/13-v1-exploded-parts.jpg" loading="lazy" width="960" height="540" alt="零件平铺爆炸图" />
+            <div class="figure-cap">零件爆炸图：结构收敛到人人照图可装</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="穿戴手背视角：红/黄/黑模块配色与 3–5 档拉绳路径">
+            <img src="./images/11-v1-dorsal-view.jpg" loading="lazy" width="880" height="495" alt="手背佩戴结构" />
+            <div class="figure-cap">手背视角：按不同手指无力程度挂不同档位</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="穿戴手掌视角：掌心与指腹全留白，保留自然皮肤触觉">
+            <img src="./images/12-v1-palmar-view.jpg" loading="lazy" width="880" height="495" alt="手掌佩戴视角" />
+            <div class="figure-cap">手掌视角：掌心完全敞开，拿东西不隔手</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="多配色实拍试戴：社区打印志愿者可以按病友喜好换色，弱化“医疗器械感”">
+            <img src="./images/14-v1-multicolor-worn.jpg" loading="lazy" width="840" height="1493" alt="多配色上手试戴" />
+            <div class="figure-cap">多配色开源共创：像护具而不像“病号仪器”</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3.2 BOM 表（带完整跳转链接） -->
+      <h3 class="sub-heading">3.2 公版复现 BOM 物料清单（附可点击下载与店铺采购参考链接）</h3>
+      <p style="font-size:13.5px;color:var(--muted-foreground);margin-bottom:12px;">
+        以下全部规格与天猫/淘宝参考店铺入口均同步核验自 GitHub 官方仓库 <code>Amasun93/open-hand-aid/docs/bom.md</code>，仅作社区复现对照参考，不代表唯一指定供应商，可按当地现货同规格替换：
+      </p>
+      <div class="table-wrap" style="margin-bottom:22px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>物料类别 / 名称</th>
+              <th>规格 / 建议材料</th>
+              <th>每套参考用量</th>
+              <th>安装位置与用途</th>
+              <th>官方下载 / 店铺参考跳转</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>3D 打印模型套组</strong></td>
+              <td><code>openhandaid-public-v1.3mf</code> + 4 组 STL（PETG 15g + TPU 95A 17g）</td>
+              <td>1 套</td>
+              <td>手背柔性骨架、连体双指关节、拇指与绑带固定件</td>
+              <td>
+                <div class="bom-link-group">
+                  <a class="bom-link" href="https://makerworld.com.cn/zh/models/2005480-kai-yuan-shou-zhan-fu-zhu-shou-tao?appSharePlatform=wx#profileId-2234460" target="_blank" rel="noopener noreferrer">MakerWorld 模型下载 ↗</a>
+                  <a class="bom-link" href="https://github.com/Amasun93/open-hand-aid" target="_blank" rel="noopener noreferrer">GitHub 源码与 STL ↗</a>
+                  <a class="bom-link" href="https://www.jlc-3dp.cn/" target="_blank" rel="noopener noreferrer">嘉立创 3D 外发参考 ↗</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>固定螺丝</strong></td>
+              <td>倒边内六角螺丝 <code>M3 × 5</code></td>
+              <td>10+ 颗 / 套</td>
+              <td>固定指关节连接件与滑动调节限位</td>
+              <td><a class="bom-link" href="https://detail.tmall.com/item.htm?id=752388141513" target="_blank" rel="noopener noreferrer">天猫参考入口（M3×5）↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>魔术贴（手掌/腕部）</strong></td>
+              <td>勾毛同体背对背魔术贴 <strong>宽 2 cm</strong></td>
+              <td>1 条 / 套（按手掌与手腕长度裁剪）</td>
+              <td>穿过手背框架槽位绕手腕/手背主固定</td>
+              <td><a class="bom-link" href="https://detail.tmall.com/item.htm?id=922015743312" target="_blank" rel="noopener noreferrer">天猫参考入口（2cm 魔术贴）↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>魔术贴（手指位）</strong></td>
+              <td>勾毛同体背对背魔术贴 <strong>宽 0.5 cm</strong></td>
+              <td>5–10 段 / 套（按各手指围度裁剪）</td>
+              <td>轻固定手指指节，预留舒适指缝间隙</td>
+              <td><a class="bom-link" href="https://detail.tmall.com/item.htm?id=43354742271" target="_blank" rel="noopener noreferrer">天猫参考入口（0.5cm 魔术贴）↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>装配工具扳手</strong></td>
+              <td>球头内六角扳手 <strong>2 mm</strong></td>
+              <td>1 把</td>
+              <td>日常装拆与微调各指关节模块松紧</td>
+              <td><a class="bom-link" href="https://detail.tmall.com/item.htm?id=802598162112" target="_blank" rel="noopener noreferrer">天猫参考入口（2mm 扳手）↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>弹性橡胶圈</strong></td>
+              <td>对折 <strong>7.5 cm</strong> × 宽 <strong>5 mm</strong></td>
+              <td>6–10 个（含备用替换）</td>
+              <td>挂接手背多档槽位与指端，提供柔和伸展回弹力</td>
+              <td><a class="bom-link" href="https://item.taobao.com/item.htm?id=798772596526" target="_blank" rel="noopener noreferrer">淘宝参考入口（弹力橡胶圈）↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>3D 打印线材参照</strong></td>
+              <td>PETG + TPU 95A 耗材规范</td>
+              <td>各少许（单套耗材约 32 g）</td>
+              <td>无个人打印机时可先查阅品牌材料物性参数</td>
+              <td><a class="bom-link" href="https://bambulab.cn/zh-cn/filament/guide" target="_blank" rel="noopener noreferrer">拓竹官方耗材指南 ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.3 固定开源版本的真实优点与缺点 -->
+      <h3 class="sub-heading">3.3 开源公版（OpenHandAid-v1）最客观的优点与缺点</h3>
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h4 style="font-size:17px;font-weight:800;color:var(--primary);">已验证的 5 大优点（为什么能火出圈）</h4>
+            <span class="badge badge-verified">社区广泛复现</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>成本断崖式压低</strong>：去掉电机和传感器，单套耗材+五金约 <strong>20–30 元</strong>，全国任何一个有桌面 3D 打印机的中学、创客空间或志愿者家里都能原地免费帮病友打印。</li>
+            <li><strong>极简组装与一次性定标</strong>：比早期版本零件少一半，约 2.3 小时一体出炉；拧一次 M3 螺丝调准张力后，后续不再天天重调。</li>
+            <li><strong>仅 ~32g 自重 + 掌心完全敞开</strong>：保留指腹触觉与散热，对容易肌疲劳的 MG 病友极其友好。</li>
+            <li><strong>3–5 档力度精细可调</strong>：同一框架通过换挂手背不同卡槽或换橡胶圈数量就能适配轻度到中度肌无力。</li>
+            <li><strong>极佳的“底盘生态效应”</strong>：开源 <code>3mf / stl / bom</code> 结构非常清晰，直接让高校团队和青少年黑客松战队几天就能在此基础上改出主动版外骨骼。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h4 style="font-size:17px;font-weight:800;color:var(--warning);">真实存在的 5 大缺点（下一代要改的问题）</h4>
+            <span class="badge badge-candidate">实测暴露短板</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>单一固定尺寸难以套准全人群手型</strong>：用 GB/T 16252 中国 56 号型复核发现，v1 背架（<code>160.58 × 99.81 mm</code>）在 <strong>49 / 56 个国标手型上直接宽出手背（最大宽出 34.81 mm），13 / 56 个号型上甚至长过整只手</strong>。</li>
+            <li><strong>长戴 2 小时以上舒适度不足</strong>：PETG/硬缘和未加柔衬的指圈在连续佩戴半小时至 1 小时后，易对指侧、掌背骨突处留下压红与夹肉感。</li>
+            <li><strong>患者很难“自己一只手独立戴上”</strong>：穿 5 条细魔术贴指圈、再扣腕带和挂胶圈，目前仍高度依赖家属协助完成穿戴。</li>
+            <li><strong>缺少长周期弹力衰减与疲劳台架数据</strong>：常规橡胶圈多次拉伸及汗液/清洗后的力值衰变曲线尚未标准量化。</li>
+            <li><strong>尚未做成“傻瓜式”Web 一键生成工具</strong>：量尺换算仍偏手动文档流程，非理工科家庭自行改 STL 依然有门槛。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="section" id="ch4">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 04 · Patient Feedback, Lab Data &amp; Spin-off</div>
+        <h2 class="section-title">4. 病人的真实反馈、早期工程验证与社区开源裂变</h2>
+        <p class="section-desc">
+          所有真实评价都既有鼓励也有吐槽：先是数十位志愿者试戴找毛病，截至 China Daily 专题报道时已有近百户家庭真切试戴。同时严谨区分“早期小样本工程测试”与“临床医学试验”，不吹虚数。
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h3 style="font-size:17px;font-weight:700;">早期原型工程验证（2 例受试者 60 次循环）</h3>
+            <span class="badge badge-muted">非临床试验 · 工程基线</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>弯曲平均阻力 ≤ 3 N</strong>：受试者 A <code>2.1 ± 0.3 N</code>，受试者 B <code>2.5 ± 0.4 N</code>（轻弹力不明显妨碍主动握持）。</li>
+            <li><strong>主动弯曲达标率与返回恢复率</strong>：达标率 <code>100% / 90%</code>；松手返回角度恢复率 <code>98.3 ± 1.2%</code> / <code>92.5 ± 2.1%</code>。</li>
+            <li><strong>循环平稳性（60 次动作）</strong>：动作斜率波动 <code>5.2 / 8.7 °/s</code>（指标 ≤ 10 °/s）；峰值张力波动 <code>1.2 / 1.8 N</code>（指标 ≤ 2 N）。</li>
+            <li><strong>早期主观打分</strong>：5 分制舒适度 <code>4.8 / 4.2 分</code>；早期视觉模拟评分（VAS）：运动自然感 <code>8.3</code>、穿戴舒适性 <code>8.1</code>、训练依从性 <code>8.5</code>。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h3 style="font-size:17px;font-weight:700;">病友群反馈浓缩：喜欢什么、吐槽什么？</h3>
+            <span class="badge badge-verified">真实长对话梳理</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>最打动病友的点</strong>：“终于不用拿石膏板把整只手绑死”“拿杯子和敲字能借到一点回弹力，心智压力小很多”“戴在手上敲 FSHD 报告比原来轻松不少”。</li>
+            <li><strong>最直白催改的点</strong>：“家里没人时我一个人套不上去”“硬塑料边戴久了某个骨头凸起还是硌”“手指早上肿、晚上细，一个死尺寸没法通吃”。</li>
+            <li><strong>这些真吐槽的去向</strong>：没有被隐藏或忽略，而是100%直接转化成了下文第 5 章里的 <strong>5.5 代与 G6 两大核心指标（连戴 2 小时 + 自己戴上）</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="gallery-3">
+        <button type="button" class="figure-btn" data-lb-cap="MG 重症肌无力病友试戴实拍：重点检验低疲劳感轻弹力回弹">
+          <img src="./images/15-test-mg.jpg" loading="lazy" width="980" height="690" alt="MG病友试戴" />
+          <div class="figure-cap">MG 病友试戴：关注轻自重与不加重易疲劳症状</div>
+        </button>
+        <button type="button" class="figure-btn" data-lb-cap="CMT 腓骨肌萎缩症病友试戴实拍：重点观察拇指对掌与释放动作">
+          <img src="./images/16-test-cmt.jpg" loading="lazy" width="980" height="827" alt="CMT病友试戴" />
+          <div class="figure-cap">CMT 病友试戴：验证拇指走线与日常取放表现</div>
+        </button>
+        <button type="button" class="figure-btn" data-lb-cap="FSHD 面肩肱型肌营养不良症病友实测">
+          <img src="./images/17-test-fshd.jpg" loading="lazy" width="980" height="671" alt="FSHD病友试戴" />
+          <div class="figure-cap">FSHD 病友试戴：测试日常拿物与张指助力</div>
+        </button>
+        <button type="button" class="figure-btn" data-lb-cap="病友艾力戴着 OpenHandAid 手套敲击键盘撰写 FSHD 专题报告实拍">
+          <img src="./images/18-patient-typing-fshd.jpg" loading="lazy" width="960" height="1446" alt="艾力戴手套敲键盘写FSHD报告" />
+          <div class="figure-cap">真实日常：艾力佩戴手套在电脑前撰写 FSHD 报告</div>
+        </button>
+        <button type="button" class="figure-btn contain-img" data-lb-cap="微信群里病友反馈的长对话原文截屏：记录了最细微的压迫点与穿戴感受">
+          <img src="./images/19-community-chat-feedback.jpg" loading="lazy" width="1040" height="812" alt="患者真实微信长对话反馈" />
+          <div class="figure-cap">病友长对话原记录：每一句吐槽都在帮下一版排雷</div>
+        </button>
+        <button type="button" class="figure-btn" data-lb-cap="对外公益演讲金句：“先解决一个足够具体的问题”">
+          <img src="./images/20-talk-specific-problem.jpg" loading="lazy" width="960" height="540" alt="演讲现场金句" />
+          <div class="figure-cap">社区共创共识：从一个足够具体的小动作开始动手</div>
+        </button>
+      </div>
+
+      <div class="gallery-2" style="margin-top:14px;">
+        <button type="button" class="figure-btn" data-lb-cap="公益与开源路演大屏：连接更多共建者、硬件极客与病友社区">
+          <img src="./images/21-talk-stage.jpg" loading="lazy" width="960" height="720" alt="开源分享大屏" />
+          <div class="figure-cap">公众传播：把真实场景带进高校和开源硬件圈</div>
+        </button>
+        <div class="card-soft" style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+          <h4 style="font-size:16px;font-weight:700;">官方开源页面与媒体报道直达</h4>
+          <div class="grid-2" style="gap:10px;">
+            <a class="ext-card" href="https://github.com/Amasun93/open-hand-aid" target="_blank" rel="noopener noreferrer">
+              <span class="ext-tag">GitHub 主库</span>
+              <span class="ext-title">open-hand-aid 源码</span>
+              <span class="ext-url">github.com/Amasun93/open-hand-aid ↗</span>
+            </a>
+            <a class="ext-card" href="https://amasun93.github.io/open-hand-aid/" target="_blank" rel="noopener noreferrer">
+              <span class="ext-tag">项目展示页</span>
+              <span class="ext-title">GitHub Pages 官网</span>
+              <span class="ext-url">amasun93.github.io/open-hand-aid ↗</span>
+            </a>
+            <a class="ext-card" href="https://mp.weixin.qq.com/s/dx6Q4wn3-JW0ilBO8dEmOA" target="_blank" rel="noopener noreferrer">
+              <span class="ext-tag">公众号原文</span>
+              <span class="ext-title">2026.01.21 开源公告</span>
+              <span class="ext-url">mp.weixin.qq.com/s/dx6Q4wn3... ↗</span>
+            </a>
+            <a class="ext-card" href="https://www.chinadaily.com.cn/a/202607/16/WS68773201a310ad383b4a0456.html" target="_blank" rel="noopener noreferrer">
+              <span class="ext-tag">权威媒体</span>
+              <span class="ext-title">China Daily 英文报道</span>
+              <span class="ext-url">chinadaily.com.cn（近百户家庭试戴）↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开源裂变黑客松 -->
+      <article class="stage-card" style="margin-top:20px;">
+        <div class="stage-top">
+          <div class="stage-meta">
+            <span class="stage-num">开源裂变实证 · DDC 2026 地瓜机器人黑客松</span>
+            <span class="stage-date">2026 年 12 月初</span>
+          </div>
+          <span class="badge badge-active">48 小时连出 5 代主动外骨骼 · 12 万元「金地瓜 MVP 奖」</span>
+        </div>
+        <h3 class="stage-title">平均 17 岁「地瓜不坏」战队：1:1 复刻粉色被动版，48 小时裂变出开源主动外骨骼</h3>
+        <p class="stage-lead">
+          开源的意义在这一刻被彻底点亮：2026 年 12 月初黑客松现场，平均 17 岁的「地瓜不坏」战队（队长赵轩灿 Eagle、清华附中高一女生邱显雅、吴卓玥、韩国釜山 19 岁 Changmin Oh）选中 OpenHandAid 开源底座。他们先 1:1 复刻出粉色被动版吃透走线，随后锚定“病人自己能戴上”的目标，在 48 小时里连续迭代 5 代主动版本——深夜经历继电器烧板后迅速重构硬件链路：<strong>前臂 8×FSR402 肌力图（FMG）→ ESP32（200 Hz）→ 地瓜 RDK X5 决策与开机校准 → Voloo USB-C 可控电源开关 → 气动/舵机执行端</strong>，斩获全场唯一最高奖 <strong>12 万元「金地瓜 MVP 奖」</strong>。
+        </p>
+        <div class="gallery-3" style="margin-top:0;">
+          <button type="button" class="figure-btn" data-lb-cap="DDC 黑客松现场桌面：战队 1:1 复刻的粉色被动手套与 48 小时连出 5 代主动外骨骼同框">
+            <img src="./images/22-hackathon-5gen-active.jpg" loading="lazy" width="960" height="540" alt="桌面5代主动原型合影" />
+            <div class="figure-cap">1:1 复刻粉色被动底座 + 48 小时 5 代主动版本演进</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="黑客松主动版架构图：8×FSR402 FMG → ESP32 200Hz → RDK X5 校准与决策 → Voloo 开关 → 执行端">
+            <img src="./images/23-hackathon-arch.jpg" loading="lazy" width="960" height="540" alt="主动版系统架构图" />
+            <div class="figure-cap">全闭环技术架构：FMG 意图识别 + 开机自动校准</div>
+          </button>
+          <button type="button" class="figure-btn" data-lb-cap="「地瓜不坏」战队荣获 DDC 2026 全场最高奖 12 万元「金地瓜 MVP 奖」">
+            <img src="./images/24-hackathon-mvp.jpg" loading="lazy" width="960" height="540" alt="金地瓜MVP奖颁奖" />
+            <div class="figure-cap">斩获 12 万元「金地瓜 MVP 奖」现场领奖</div>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="section" id="ch5">
+      <div class="section-head">
+        <div class="section-kicker">Chapter 05 · Roadmap, G6 Engineering Preview &amp; Next Actions</div>
+        <h2 class="section-title">5. 接下来需要做什么、可以做什么：5.5 材料优化、G6 工程预览与共建者认领任务</h2>
+        <p class="section-desc">
+          面对开源公版的 5 个真实短板，项目团队已携手<strong>南京医科大学（周宇轩老师团队）</strong>、义乌产业伙伴与深圳工业设计团队启动两层攻关：<strong>5.5 代材料舒适度对照方案</strong> 与 <strong>第 6 代 G6 v0.6 模块化工程设计</strong>（两者当前均为工程候选方案，尚未完成最终实物台架闭环，正好是你加入切入的最佳位置）。
+        </p>
+      </div>
+
+      <!-- 5.1 & 5.2 -->
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h3 style="font-size:17px;font-weight:800;">5.1 正在推进的「5.5 代材料与结构优化」（2026.05 – 12.01）</h3>
+            <span class="badge badge-candidate">候选方案 · 待台架实测</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>两大硬指标</strong>：① 舒适连续佩戴达到 <strong>2 小时</strong>；② 患者可以<strong>单手独立自己戴上</strong>。</li>
+            <li><strong>三项绝对优先级</strong>：<code>1. 压力分布与皮肤安全 &gt; 2. 单手独立穿脱 &gt; 3. 弹力稳定与易维护</code>。</li>
+            <li><strong>单变量三组实验对照</strong>：
+              A 指套内衬（<code>0.35–0.8 mm</code> 薄 PU / 细织物 / 大圆角）；
+              B 手背可拆衬层（<code>1–2 mm</code> 3D 间隔网布 + 柔软宽绑带）；
+              C 局部柔性打印件（<strong>TPU 85A vs 95A</strong> 对比）；以及 <code>1000 / 3000 / 5000</code> 次循环衰减台架计划。</li>
+            <li><strong>引入 5 类专业康复评估标尺</strong>：Brooke 上肢分级、JTHFT 手功能耗时测验、QuickDASH、OT 作业治疗框架、英国 NHS 皮肤接触压痕观察规范。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+            <h3 style="font-size:17px;font-weight:800;">5.2 第六代数字工程预览（G6 v0.6 · 2026.12.09）</h3>
+            <span class="badge badge-candidate">数字工程预览 · 待打样</span>
+          </div>
+          <ul class="kv-list">
+            <li><strong>基于 GB/T 16252—2023 中国 56 号型全面重构</strong>（ANSUR II 6,068 人仅作横向对照），彻底告别“一个均码硬套全人群”。</li>
+            <li><strong>3 × 6 × 3 模块化硬件矩阵</strong>：3 种手背壳（<code>B1 92×68×6</code> / <code>B2 102×78×6</code> / <code>B3 114×88×6 mm</code>，把宽出手宽从 <strong>49/56 压降到 10/56</strong>，最大宽出从 34.81 mm 降到 <strong>8.0 mm</strong>）× 6 种 TPE 双鞍指环（S1–S6 内径 <code>16.0–28.5 mm</code>，开放 U 槽 <code>5.0×4.6 mm</code> 适配 4 mm 绳）× 3 种连接桥长（<code>14/20/26 mm</code>）。</li>
+            <li><strong>动作解耦 + 极轻重量</strong>：腕部固定用 <strong>HOOK 25/15</strong>，食中无名指单手快拆用 <strong>3 组 MAGKNOT RC</strong>，拇指独立走 <strong>NIFCO CA725W1（2.5 mm）</strong>；方案 A 基线（小指自由）总重仅 <strong>67.7 g</strong>（方案 B 扩展含小指待确认 76.8 g）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 公开的两个未闭合难点 -->
+      <div class="callout-warn" style="margin-bottom:22px;">
+        <div class="callout-title">G6 v0.6 坦诚暴露的两大未解决工程难点（最需要新加入的共建者一起攻克）</div>
+        <p>
+          <strong>难点一 · TPE 130° 指环开口的数学冲突：</strong>按设计几何核算，TPE 双鞍指环当前的 130° 释放开口在 <strong>S4（理论净空 −0.15 mm）</strong> 与 <strong>S5（−0.34 mm）</strong> 无衬层时就略显紧涩；一旦按 5.5 思路贴入 0.35 mm 或 0.8 mm 舒适内衬，<strong>S1–S6 多数号型净空会直接变负值</strong>，手指塞不进去。下一步必须通过实物打样验证分体铰链式指环、更大开口角度或局部微薄化方案。<br>
+          <strong>难点二 · 国标缺少关键手部参数库：</strong>GB/T 16252 没有给出<strong>指厚、各指指围和关节精确位置</strong>实测分布，项目组正准备开展「<strong>普通人 13 项人手尺寸测量 + 9 项测力实验</strong>」来补齐这份基础工程数据集。
+        </p>
+      </div>
+
+      <!-- G6 / 5.5 标准扣具与候选新材料直达表 -->
+      <h3 class="sub-heading">5.3 下一代（5.5 / G6）标准快拆扣具与柔性材料官方选型入口（候选参考）</h3>
+      <p style="font-size:13.5px;color:var(--muted-foreground);margin-bottom:12px;">
+        针对“单手独立穿脱”和“皮肤舒适衬层”，工程组已筛选出下列标准成品扣具与物性公开材料（均提供官方规格主页直链，供调研选型和申样对比）：
+      </p>
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="data-table compact">
+          <thead>
+            <tr>
+              <th>应用代次 / 部位</th>
+              <th>候选组件 / 材料名称</th>
+              <th>选型验证用途</th>
+              <th>官方规格页面跳转</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>G6 腕部固定</strong></td>
+              <td>FIDLOCK HOOK 25 / 15 腕扣</td>
+              <td>替代传统费力的长条魔术贴绕扣，提供单手稳固腕锚</td>
+              <td><a class="bom-link" href="https://www.fidlock.com.cn/productinfo/441668.html?templateId=1133605" target="_blank" rel="noopener noreferrer">FIDLOCK 官网规格 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>G6 四指释放</strong></td>
+              <td>FIDLOCK MAGKNOT RC（基线 3 组）</td>
+              <td>面向食/中/无名指的单手磁吸快拆接头，免捏持穿脱</td>
+              <td><a class="bom-link" href="https://www.aplusproducts.net/products/fidlock-magknot-rc" target="_blank" rel="noopener noreferrer">MAGKNOT RC 页面 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>G6 拇指独立调节</strong></td>
+              <td>NIFCO CA725W1 扣具（配 2.5 mm 走绳）</td>
+              <td>拇指单独调节走线方案，兼顾轻量化与不占地空间</td>
+              <td><a class="bom-link" href="https://www.nifcobuckle.com.tw/Product_Detail.aspx?NID=4240" target="_blank" rel="noopener noreferrer">NIFCO 官网详情 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>5.5 单手扣件对照</strong></td>
+              <td>FIDLOCK SLIDER F4060 / 爱旋 ETIE Li10-A 旋钮扣</td>
+              <td>横向磁吸滑扣与可掌压旋钮扣的无捏持操作台架对照</td>
+              <td>
+                <div class="bom-link-group">
+                  <a class="bom-link" href="https://www.fidlock.com.cn/productinfo/449682.html" target="_blank" rel="noopener noreferrer">F4060 ↗</a>
+                  <a class="bom-link" href="https://www.etietech.com/" target="_blank" rel="noopener noreferrer">ETIE 官网 ↗</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5.5 柔性打印对比</strong></td>
+              <td>FusRock TPU 85A-HF / BASF Ultrafuse TPU 85A</td>
+              <td>对比现行公版 TPU 95A，检验降低硬度后的舒适度与防疲劳特性</td>
+              <td>
+                <div class="bom-link-group">
+                  <a class="bom-link" href="https://www.fusrock.cn/zh-cn/products/tpu85a-hf" target="_blank" rel="noopener noreferrer">FusRock 85A-HF ↗</a>
+                  <a class="bom-link" href="https://www.raise3d.cn/products/basf-ultrafuse-tpu-85a/" target="_blank" rel="noopener noreferrer">Ultrafuse 85A ↗</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>5.5 内衬与软织带参照</strong></td>
+              <td>PORON SlimGrip 薄 PU / MÜLLER 3mesh 间隔网布 / VELCRO 双面软圈带</td>
+              <td>0.35–0.8mm 减压内衬与 1–2mm 透气可拆衬层的国际基准参照</td>
+              <td>
+                <div class="bom-link-group">
+                  <a class="bom-link" href="https://www.rogerscorp.cn/elastomeric-material-solutions/poron-industrial-polyurethanes/poron-slimgrip-foam" target="_blank" rel="noopener noreferrer">PORON ↗</a>
+                  <a class="bom-link" href="https://www.mullertextiles.com/en/spacer-fabrics/properties/" target="_blank" rel="noopener noreferrer">3mesh ↗</a>
+                  <a class="bom-link" href="https://www.velcro.com/wp-content/sc_media/Files/TargetPDFs/us/velcro-brand-double-faced-loop-embossed.pdf" target="_blank" rel="noopener noreferrer">VELCRO PDF ↗</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5.4 共建者可以认领什么 -->
+      <h3 class="sub-heading">5.4 准备加入的共建者，眼下最适合认领这 4 块硬骨头</h3>
+      <div class="grid-2">
+        <article class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="font-size:17px;font-weight:700;">方向 A · 补齐“13 项人手尺寸 + 9 项测力”基础库</h4>
+            <span class="badge badge-verified">工业设计 / 康复 / 统计学</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            落实手厚、分指指围与关节位置的真实志愿者采集与数据清洗，校准或升级第 3 代“±5% 比例换算表”，让 B1–B3 背壳和 S1–S6 指环分码有据可依。
+          </p>
+        </article>
+        <article class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="font-size:17px;font-weight:700;">方向 B · 解决 G6 指环 130° 开口冲突与衬层集成</h4>
+            <span class="badge badge-verified">机械结构 / 3D 打印工艺</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            直面 S4/S5 负净空问题，用桌面打印机实际验证分体铰链式指环、大开口弹性几何或内嵌 0.35–0.8mm 衬层的物理结构，冲刺“单手穿脱 + 连戴 2 小时”。
+          </p>
+        </article>
+        <article class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="font-size:17px;font-weight:700;">方向 C · 搭建 1000–5000 次弹力与扣具耐久台架</h4>
+            <span class="badge badge-verified">机电测试 / 测试工程</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            做一个自动化往复拉伸与拉力记录台架，定量实测普通橡胶圈、硅胶圈、TPU 85A/95A 与 MAGKNOT/HOOK 扣具的 1000/3000/5000 次疲劳衰退曲线。
+          </p>
+        </article>
+        <article class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <h4 style="font-size:17px;font-weight:700;">方向 D · 一键量尺 Web 工具，或轻量安全主动版迭代</h4>
+            <span class="badge badge-verified">软件工程 / 嵌入式 / AI</span>
+          </div>
+          <p style="font-size:14px;color:var(--muted-foreground);">
+            要么做一个“输入无名指周长自动导出适配 STL”的前端小工具降低家庭打印门槛；要么延续黑客松「地瓜不坏」思路继续轻量化、低功耗化主动外骨骼原型。
+          </p>
+        </article>
+      </div>
+
+      <div class="card-soft" style="margin-top:18px;">
+        <h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">给准备加入的共建者的开工第 1 步（最小动作闭环）</h4>
+        <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--muted-foreground);line-height:1.8;">
+          <li>点开上面第 3 章的 MakerWorld / GitHub 和 BOM 链接，把现行公版完整打印并组装一套出来；</li>
+          <li><strong>自己戴着它连续敲键盘、喝水、拿东西满 1 小时</strong>——用手机拍下最勒、最滑或单手戴不上的一瞬间；</li>
+          <li>挑一个第 5.4 节里的小切口写一页简短想法草图，直接找大卫老师对齐认领。</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>OpenHandAid（K-Hub 开源项目 001）</strong> · 全谱系时间线、病理、技术文档与 BOM 档案 · CC BY-NC 4.0</div>
+      <div>整理日期：2026-12-11 · 版本标识：261211_V04（含已核验公版 BOM 跳转与 G5.5/G6 候选说明）</div>
+    </footer>
+  </main>
+
+  <dialog id="lightbox" closedby="any" aria-label="图片放大查看">
+    <div class="lb-head">
+      <span id="lbCaption">图片预览</span>
+      <button type="button" class="lb-close" id="lbClose">关闭</button>
+    </div>
+    <div class="lb-body">
+      <img id="lbImg" src="" alt="放大预览图片" />
+    </div>
+  </dialog>
+
+  <script>
+    /*__SHARED_SCRIPT_START__*/
+    (function () {
+      var headerProgress = document.getElementById("readProgress");
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+      var sections = navLinks.map(function (a) {
+        var href = a.getAttribute("href");
+        return href && href.charAt(0) === "#" ? document.getElementById(href.slice(1)) : null;
+      });
+
+      function updateProgressAndNav() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (headerProgress) headerProgress.style.width = pct.toFixed(1) + "%";
+
+        var currentIdx = 0;
+        var offset = 130;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i] && sections[i].getBoundingClientRect().top <= offset) {
+            currentIdx = i;
+          }
+        }
+        navLinks.forEach(function (link, idx) {
+          link.classList.toggle("active", idx === currentIdx);
+        });
+      }
+
+      window.addEventListener("scroll", updateProgressAndNav, { passive: true });
+      window.addEventListener("resize", updateProgressAndNav, { passive: true });
+      updateProgressAndNav();
+
+      // Chapter 2 track filter
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+      var stageCards = Array.prototype.slice.call(document.querySelectorAll("#ch2 .stage-card"));
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          stageCards.forEach(function (card) {
+            var track = card.getAttribute("data-track");
+            var show = target === "all" || track === target;
+            card.classList.toggle("is-hidden", !show);
+          });
+        });
+      });
+
+      // Native dialog lightbox with Safari backdrop click fallback
+      var dialog = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lbImg");
+      var lbCaption = document.getElementById("lbCaption");
+      var lbClose = document.getElementById("lbClose");
+
+      document.querySelectorAll("[data-lb-cap]").forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          var imgEl = trigger.querySelector("img");
+          var src = imgEl ? imgEl.src : "";
+          var cap = trigger.getAttribute("data-lb-cap") || "图片预览";
+          if (!dialog || !lbImg || !src) return;
+          lbImg.src = src;
+          lbCaption.textContent = cap;
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+        });
+      });
+
+      function closeLightbox() {
+        if (!dialog) return;
+        if (typeof dialog.close === "function") {
+          dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      }
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (dialog && !("closedBy" in dialog)) {
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) closeLightbox();
+        });
+      }
+    })();
+    /*__SHARED_SCRIPT_END__*/
+  </script>
+
+</body>
+</html>
