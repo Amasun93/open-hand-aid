@@ -56,6 +56,7 @@ OpenHandAid 是一个开源 3D 打印手部辅具项目。它从病友真实生�
 
 - 模型主下载入口：[MakerWorld 模型页](https://makerworld.com.cn/zh/models/2005480-kai-yuan-shou-zhan-fu-zhu-shou-tao?appSharePlatform=wx#profileId-2234460)
 - 项目展示页：[OpenHandAid 项目页](https://amasun93.github.io/open-hand-aid/)
+- 共建者全览档案（时间线 / 病理 / 技术文档 / BOM）：[OpenHandAid 共建者指南](https://amasun93.github.io/open-hand-aid/guide/)
 - 当前公开版本：`OpenHandAid-v1`
 - 发起方：Khub 罕见病开源社区
 - 第一代火种开发者：孙大卫老师团队
